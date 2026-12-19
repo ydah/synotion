@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | synotion</title>
+  <meta name="description" content="A Ruby gem to sync Markdown files to Notion pages.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">synotion</a>
+    <a href="https://github.com/ydah/synotion">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#quick-start">Quick Start</a>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">CLI</a>
+<a class="sub" href="#usage-2">Ruby API</a>
+<a class="sub" href="#usage-3">Configuration File</a>
+<a href="#configuration-options">Configuration Options</a>
+<a class="sub" href="#configuration-options-1">Update Modes</a>
+<a class="sub" href="#configuration-options-2">Supported Markdown Elements</a>
+<a href="#notion-setup">Notion Setup</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/synotion#readme">synotion README on main</a>. Check the <a href="https://rubygems.org/gems/synotion">published version</a> for release availability.</p>
+<h2 id="quick-start">Quick Start</h2>
+<ol>
+<li>Create a Notion integration at https://www.notion.so/my-integrations</li>
+<li>Share your database with the integration</li>
+<li>Run:</li>
+</ol>
+<pre><code class="language-bash">synotion sync README.md \
+  --api-key=secret_xxx \
+  --database-id=your-database-id
+</code></pre>
+<h2 id="usage">Usage</h2>
+<h3 id="usage-1">CLI</h3>
+<pre><code class="language-bash"># Basic usage
+synotion sync README.md \
+  --api-key=$NOTION_API_KEY \
+  --database-id=your-database-id
+
+# Specify update mode
+synotion sync CHANGELOG.md \
+  --api-key=$NOTION_API_KEY \
+  --database-id=your-database-id \
+  --mode=append
+
+# Use config file
+synotion sync README.md --config=.notion-sync.yml
+</code></pre>
+<h3 id="usage-2">Ruby API</h3>
+<pre><code class="language-ruby">require 'synotion'
+
+# Configure globally
+Synotion.configure do |config|
+  config.notion_api_key = ENV['NOTION_API_KEY']
+  config.database_id = 'your-database-id'
+end
+
+# Sync a file
+syncer = Synotion::Syncer.new
+result = syncer.sync('README.md')
+# =&gt; { action: 'created', page_id: 'xxx', mode: :upsert }
+
+# Sync with options
+result = syncer.sync('docs/api.md',
+  mode: :replace,
+  title: 'API Documentation'
+)
+</code></pre>
+<h3 id="usage-3">Configuration File</h3>
+<p>Create <code>.notion-sync.yml</code>:</p>
+<pre><code class="language-yaml">notion_api_key: secret_xxx
+database_id: your-database-id
+update_mode: upsert
+unique_property: source_file
+</code></pre>
+<h2 id="configuration-options">Configuration Options</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notion_api_key</code></td>
+<td>Notion API key (required)</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>database_id</code></td>
+<td>Target database ID</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>page_id</code></td>
+<td>Target page ID (alternative to database_id)</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>update_mode</code></td>
+<td>How to handle existing pages</td>
+<td><code>:upsert</code></td>
+</tr>
+<tr>
+<td><code>unique_property</code></td>
+<td>Property for page identification</td>
+<td><code>'source_file'</code></td>
+</tr>
+<tr>
+<td><code>title_from</code></td>
+<td>How to extract page title</td>
+<td><code>:first_heading</code></td>
+</tr>
+<tr>
+<td><code>sync_metadata</code></td>
+<td>Add last_synced timestamp</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration-options-1">Update Modes</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:create</code></td>
+<td>Create new page only (skip if exists)</td>
+</tr>
+<tr>
+<td><code>:append</code></td>
+<td>Append content to existing page</td>
+</tr>
+<tr>
+<td><code>:replace</code></td>
+<td>Replace entire page content</td>
+</tr>
+<tr>
+<td><code>:upsert</code></td>
+<td>Update if exists, create if not (default)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration-options-2">Supported Markdown Elements</h3>
+<ul>
+<li>Headings (H1, H2, H3+)</li>
+<li>Paragraphs</li>
+<li>Code blocks with syntax highlighting</li>
+<li>Bulleted lists</li>
+<li>Numbered lists</li>
+<li>Quotes</li>
+<li>Dividers</li>
+<li>Todo items / Checkboxes</li>
+<li>Tables (converted to Notion table blocks)</li>
+<li>Links (external URLs converted to clickable links)</li>
+<li>YAML front matter</li>
+</ul>
+<h2 id="notion-setup">Notion Setup</h2>
+<ol>
+<li>Create an Integration</li>
+</ol>
+<ul>
+<li>Go to https://www.notion.so/my-integrations</li>
+<li>Click &quot;New integration&quot;</li>
+<li>Copy the &quot;Internal Integration Token&quot;</li>
+</ul>
+<ol start="2">
+<li>Create a Database</li>
+</ol>
+<p>Create a Notion database with these properties:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Title</td>
+<td>Page title (required)</td>
+</tr>
+<tr>
+<td>source_file</td>
+<td>Text</td>
+<td>File path for unique identification</td>
+</tr>
+<tr>
+<td>last_synced</td>
+<td>Date</td>
+<td>Last sync timestamp (optional)</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Share Database</li>
+</ol>
+<ul>
+<li>Open your database in Notion</li>
+<li>Click &quot;...&quot; → &quot;Add connections&quot;</li>
+<li>Select your integration</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/synotion">RubyGems</a>
+  <a href="https://github.com/ydah/synotion#readme">README</a>
+  <a href="https://github.com/ydah/synotion/issues">Issues</a>
+</footer>
+</body>
+</html>

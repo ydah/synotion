@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <title>synotion</title>
+  <path fill="#a62190" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
+  <path fill="#d03bd8" d="M3 27 22 4h36l19 23-37-12Z"/>
+  <path fill="#7b1859" d="M9 60 3 27l15 28 22 23Z"/>
+  <path fill="#d129c8" d="m71 60 6-33-15 28-22 23Z"/>
+  <path d="M27 22h17l10 10v25H27z M44 22v11h10M34 40h13M34 48h9" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
