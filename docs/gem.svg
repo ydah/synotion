@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>synotion</title>
-  <path fill="#a62190" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#d03bd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#7b1859" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#d129c8" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M27 22h17l10 10v25H27z M44 22v11h10M34 40h13M34 48h9" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>synotion — A pair of pages in sync</title>
+  <g transform="rotate(-12 50 50)"><rect fill="#2D4264" x="16" y="20" width="49" height="60" rx="4"/><rect fill="#DAF1FB" x="21" y="25" width="39" height="50" rx="2"/></g>
+  <g transform="rotate(10 50 50)"><rect fill="#36A9A0" x="43" y="30" width="43" height="55" rx="4"/><path stroke="#FFFFFF" stroke-width="4" fill="none" d="M52 45H77M52 54H77M52 63H65"/></g>
+  <path stroke="#F28B34" stroke-width="5" fill="none" d="M29 13Q60-3 84 21M84 9V22H70M71 89Q44 101 16 80M16 92V79H30"/>
 </svg>
